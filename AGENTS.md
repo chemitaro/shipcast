@@ -24,8 +24,9 @@ shipcastは、ソフトウェアファクトリーの時代の開発者のため
 
 ## Gitと検証
 
-- 検証を通した成果は`main`へ統合し、`git push origin main`します。force pushと公開済みの履歴の書換えはしません。
-- 並行する実装はOrcaのworktreeとbranchで行い、PRで`main`に入れます。
+- 作業者は変更の大小や種類にかかわらず、必ずPRを出します。
+- 統括は、このrepositoryで作業者が稼働していないときだけ、検証済みの小さな文書だけの変更を`main`へ直接pushできます。それ以外はPRを出します。
+- 並行する実装はOrcaのworktreeとbranchで行います。force pushと公開済みの履歴の書換えはしません。
 - commitは自分が変えたpathだけを明示してstageします。
 - 検証のcommand（この順に、手元とCIで同じものを流す）：
   1. `uv sync --locked`
